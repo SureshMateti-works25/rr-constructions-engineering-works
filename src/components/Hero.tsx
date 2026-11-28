@@ -169,22 +169,6 @@ export const Hero: React.FC<HeroProps> = ({
             </button>
           </div>
         </div>
-
-        {/* Bottom Subtle Scroll Indicator */}
-        <button
-          type="button"
-          onClick={(e) => {
-            e.stopPropagation();
-            scrollToDetails();
-          }}
-          className="mt-8 sm:mt-12 inline-flex flex-col items-center gap-1 text-[11px] font-bold uppercase tracking-widest text-slate-400 hover:text-orange-600 transition-colors cursor-pointer"
-          aria-label="Scroll down to explore details"
-        >
-          <span>Tap or Scroll to Explore</span>
-          <span className="w-6 h-9 rounded-full border-2 border-slate-300 flex items-start justify-center p-1">
-            <span className="w-1.5 h-2 rounded-full bg-orange-500 animate-bounce" />
-          </span>
-        </button>
       </div>
 
       {/* ==================== FOLD 2: FULL INTERACTIVE HERO DETAILS (ON TAP / SCROLL) ==================== */}
