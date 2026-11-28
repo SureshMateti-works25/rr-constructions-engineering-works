@@ -5,8 +5,6 @@ import {
   CheckCircle2, 
   MapPin, 
   Sparkles, 
-  UserCheck, 
-  Shield, 
   Heart,
   Building2,
   CalendarCheck
@@ -173,38 +171,6 @@ export const Hero: React.FC<HeroProps> = ({
 
       {/* ==================== FOLD 2: FULL INTERACTIVE HERO DETAILS (ON TAP / SCROLL) ==================== */}
       <div id="hero-details" className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-20 border-t border-slate-200/80 scroll-mt-20">
-        
-        {/* Top Badges Bar */}
-        <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
-          <div className="flex flex-wrap items-center gap-2">
-            {/* Visiting Card Motto */}
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-100 text-slate-800 text-xs font-black uppercase tracking-wider border border-slate-200 shadow-xs backdrop-blur-md">
-              <span className="flex h-2 w-2 relative">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-orange-500 opacity-75" />
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-orange-500" />
-              </span>
-              <span>{COMPANY_INFO.tagline}</span>
-            </div>
-
-            {/* Traditional Griha Pravesham Festive Pill */}
-            <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-orange-50 text-orange-700 text-xs font-bold border border-orange-200">
-              <Heart className="w-3.5 h-3.5 text-orange-500 fill-orange-500" />
-              <span>Griha Pravesham Ready • 100% On-Time</span>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-2 text-xs">
-            <span className="inline-flex items-center gap-1.5 text-slate-700 bg-white px-3 py-1.5 rounded-full border border-slate-200 shadow-xs font-medium">
-              <UserCheck className="w-3.5 h-3.5 text-orange-500" />
-              <span>{COMPANY_INFO.proprietor} ({COMPANY_INFO.proprietorTitle})</span>
-            </span>
-            <span className="hidden sm:inline-flex items-center gap-1.5 text-slate-700 bg-white px-3 py-1.5 rounded-full border border-slate-200 shadow-xs font-medium">
-              <Shield className="w-3.5 h-3.5 text-emerald-600" />
-              <span>GST: {COMPANY_INFO.gstin}</span>
-            </span>
-          </div>
-        </div>
-
         {/* Main Grid: Left Value Proposition & Right Interactive Showcase */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           
