@@ -77,8 +77,15 @@ export const Hero: React.FC<HeroProps> = ({
     }
   };
 
+  const scrollToDetails = () => {
+    const el = document.getElementById('hero-details');
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
   return (
-    <section className="relative pt-28 pb-20 bg-gradient-to-b from-[#F8FAFC] via-white to-slate-100 text-slate-900 overflow-hidden">
+    <section className="relative bg-gradient-to-b from-[#F8FAFC] via-white to-slate-100 text-slate-900 overflow-hidden">
       
       {/* Traditional Festive Subtle Toran / Mandala & Blueprint Ambient Pattern */}
       <div 
@@ -94,7 +101,92 @@ export const Hero: React.FC<HeroProps> = ({
       <div className="absolute top-1/3 -right-40 w-[550px] h-[550px] bg-orange-500/5 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute bottom-10 left-1/3 w-80 h-80 bg-amber-500/5 rounded-full blur-3xl pointer-events-none" />
 
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      {/* ==================== FOLD 1: MOBILE-FIRST SQUARESPACE-STYLE BRAND OPENING ==================== */}
+      <div
+        onClick={scrollToDetails}
+        className="relative min-h-[100dvh] flex flex-col justify-center items-center text-center px-5 sm:px-8 pt-24 pb-10 cursor-pointer select-none"
+      >
+        <div className="max-w-4xl mx-auto flex flex-col items-center">
+          {/* Big Official Logo Emblem */}
+          <div className="w-28 h-28 sm:w-36 sm:h-36 lg:w-40 lg:h-40 rounded-3xl bg-gradient-to-br from-white via-[#F8FAFC] to-[#EEF5FF] p-3 sm:p-4 shadow-[0_16px_45px_rgba(11,37,69,0.14)] border border-slate-200/90 ring-2 ring-orange-500/20 mb-5 sm:mb-7 transition-transform duration-500 hover:scale-105">
+            <img
+              src="/images/rr-logo-mark.png"
+              alt="RR Constructions and Engineering Works Logo"
+              className="w-full h-full object-contain drop-shadow-sm"
+              loading="eager"
+              decoding="async"
+            />
+          </div>
+
+          {/* Tagline Pill */}
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-orange-50 text-orange-700 text-[11px] sm:text-xs font-black uppercase tracking-widest border border-orange-200 shadow-xs mb-4 sm:mb-5">
+            <span className="flex h-2 w-2 relative">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-orange-500 opacity-75" />
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-orange-500" />
+            </span>
+            <span>{COMPANY_INFO.tagline}</span>
+          </div>
+
+          {/* Big Company Name */}
+          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight text-[#0B2545] leading-[1.1] mb-4 sm:mb-5">
+            RR CONSTRUCTIONS{' '}
+            <span className="block sm:inline text-orange-600">
+              &amp; ENGINEERING WORKS
+            </span>
+          </h1>
+
+          {/* Big Objective Statement */}
+          <p className="text-lg sm:text-2xl lg:text-[1.65rem] font-semibold text-slate-700 leading-snug sm:leading-relaxed max-w-3xl mb-6 sm:mb-8">
+            Turnkey Home Construction, Heavy Steel PEB, 2D/3D Designing &amp; Industrial Flooring across{' '}
+            <span className="text-[#0B2545] font-extrabold">Andhra Pradesh &amp; Telangana</span>{' '}
+            — delivered on time with{' '}
+            <span className="text-orange-600 font-extrabold">zero price escalation</span>.
+          </p>
+
+          {/* Primary Actions + Tap/Scroll Prompt */}
+          <div
+            className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 w-full sm:w-auto"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              type="button"
+              onClick={onOpenConsultation}
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-xl font-extrabold text-sm sm:text-base text-white bg-gradient-to-r from-orange-500 to-amber-600 hover:from-orange-600 hover:to-amber-700 shadow-lg shadow-orange-500/25 transition-all hover:scale-[1.02] cursor-pointer"
+            >
+              <span>Book Free Site Survey</span>
+              <ArrowRight className="w-4 h-4" />
+            </button>
+
+            <button
+              type="button"
+              onClick={scrollToDetails}
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-4 rounded-xl font-bold text-sm sm:text-base text-[#0B2545] bg-white hover:bg-slate-50 border-2 border-[#0B2545]/20 hover:border-[#0B2545] shadow-xs transition-all cursor-pointer"
+            >
+              <span>Explore Our Work</span>
+              <ArrowRight className="w-4 h-4 rotate-90 text-orange-600" />
+            </button>
+          </div>
+        </div>
+
+        {/* Bottom Subtle Scroll Indicator */}
+        <button
+          type="button"
+          onClick={(e) => {
+            e.stopPropagation();
+            scrollToDetails();
+          }}
+          className="mt-8 sm:mt-12 inline-flex flex-col items-center gap-1 text-[11px] font-bold uppercase tracking-widest text-slate-400 hover:text-orange-600 transition-colors cursor-pointer"
+          aria-label="Scroll down to explore details"
+        >
+          <span>Tap or Scroll to Explore</span>
+          <span className="w-6 h-9 rounded-full border-2 border-slate-300 flex items-start justify-center p-1">
+            <span className="w-1.5 h-2 rounded-full bg-orange-500 animate-bounce" />
+          </span>
+        </button>
+      </div>
+
+      {/* ==================== FOLD 2: FULL INTERACTIVE HERO DETAILS (ON TAP / SCROLL) ==================== */}
+      <div id="hero-details" className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-20 border-t border-slate-200/80 scroll-mt-20">
         
         {/* Top Badges Bar */}
         <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
@@ -141,9 +233,9 @@ export const Hero: React.FC<HeroProps> = ({
                 <span className="text-slate-300">•</span>
                 <span>SHAPING TOMORROW</span>
               </div>
-              <h1 className="text-2xl sm:text-4xl lg:text-[2.75rem] font-black tracking-tight text-[#0B2545] leading-[1.15]">
-                RR CONSTRUCTIONS &amp; <span className="text-orange-600">ENGINEERING WORKS</span>
-              </h1>
+              <h2 className="text-2xl sm:text-4xl lg:text-[2.5rem] font-black tracking-tight text-[#0B2545] leading-[1.15]">
+                Engineering Excellence &amp; <span className="text-orange-600">Fixed-Price Execution</span>
+              </h2>
             </div>
 
             <p className="text-base sm:text-lg text-slate-600 leading-relaxed font-normal">
