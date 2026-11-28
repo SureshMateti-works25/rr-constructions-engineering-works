@@ -128,19 +128,21 @@ export const Hero: React.FC<HeroProps> = ({
           </div>
 
           {/* Big Company Name */}
-          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight text-[#0B2545] leading-[1.1] mb-4 sm:mb-5">
+          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight text-[#0B2545] leading-[1.1] mb-3 sm:mb-4">
             RR CONSTRUCTIONS{' '}
             <span className="block sm:inline text-orange-600">
               &amp; ENGINEERING WORKS
             </span>
           </h1>
 
+          {/* Brand Motto Subheading */}
+          <p className="text-lg sm:text-2xl lg:text-3xl font-extrabold tracking-tight text-[#0B2545] mb-3 sm:mb-4">
+            Building Trust. <span className="text-orange-600">Engineering Excellence.</span>
+          </p>
+
           {/* Big Objective Statement */}
-          <p className="text-lg sm:text-2xl lg:text-[1.65rem] font-semibold text-slate-700 leading-snug sm:leading-relaxed max-w-3xl mb-6 sm:mb-8">
-            Turnkey Home Construction, Heavy Steel PEB, 2D/3D Designing &amp; Industrial Flooring across{' '}
-            <span className="text-[#0B2545] font-extrabold">Andhra Pradesh &amp; Telangana</span>{' '}
-            — delivered on time with{' '}
-            <span className="text-orange-600 font-extrabold">zero price escalation</span>.
+          <p className="text-base sm:text-xl lg:text-[1.35rem] font-medium text-slate-600 leading-relaxed max-w-3xl mb-6 sm:mb-8">
+            To engineer excellence and build lasting legacies through quality construction, innovative engineering, integrity, and timely delivery — creating enduring value for our clients and communities.
           </p>
 
           {/* Primary Actions + Tap/Scroll Prompt */}
