@@ -6,7 +6,7 @@ export const Reviews: React.FC = () => {
   const [isExpanded, setIsExpanded] = useState(false);
 
   return (
-    <section id="reviews" className="py-12 sm:py-16 bg-white relative border-t border-slate-100">
+    <section id="reviews" className="py-8 sm:py-12 bg-white relative border-t border-slate-100">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Expand / Collapse Trigger Header with Rating Aggregate */}
@@ -14,37 +14,43 @@ export const Reviews: React.FC = () => {
           type="button"
           onClick={() => setIsExpanded((prev) => !prev)}
           aria-expanded={isExpanded}
-          className="w-full text-center max-w-4xl mx-auto p-6 sm:p-8 rounded-2xl bg-slate-50/80 hover:bg-orange-50/30 border border-slate-200 hover:border-orange-300 transition-all cursor-pointer group focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-500"
+          className="w-full text-center lg:text-left p-6 sm:p-8 rounded-2xl bg-slate-50/90 hover:bg-orange-50/30 border border-slate-200 hover:border-orange-300 transition-all cursor-pointer group focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 shadow-xs"
         >
-          <div className="space-y-3">
-            <span className="inline-block text-xs font-bold uppercase tracking-widest text-[#EA580C] bg-orange-50 px-3.5 py-1 rounded-full border border-orange-200">
-              Client Voices &amp; Experiences
-            </span>
-            <h2 className="text-2xl sm:text-4xl font-extrabold text-[#0B2545] tracking-tight">
-              Trusted by Doctors, IT Executives &amp; NRI Families
-            </h2>
-            
-            <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 pt-1">
-              <div className="flex items-center gap-1 text-amber-500">
-                {[...Array(5)].map((_, i) => (
-                  <Star key={i} className="w-4 h-4 sm:w-5 sm:h-5 fill-current" />
-                ))}
+          <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
+            <div className="space-y-2.5 max-w-3xl mx-auto lg:mx-0">
+              <span className="inline-block text-xs font-bold uppercase tracking-widest text-[#EA580C] bg-orange-50 px-3.5 py-1 rounded-full border border-orange-200">
+                Client Voices &amp; Experiences
+              </span>
+              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#0B2545] tracking-tight">
+                Trusted by Doctors, IT Executives &amp; NRI Families
+              </h2>
+              
+              <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2 sm:gap-3 pt-0.5">
+                <div className="flex items-center gap-1 text-amber-500">
+                  {[...Array(5)].map((_, i) => (
+                    <Star key={i} className="w-4 h-4 sm:w-5 sm:h-5 fill-current" />
+                  ))}
+                </div>
+                <span className="text-slate-900 font-extrabold text-base sm:text-lg font-sans">
+                  {COMPANY_INFO.satisfactionRate} Rating
+                </span>
+                <span className="text-slate-500 text-xs font-medium">
+                  (Over 350+ Verified Homeowners across Google &amp; Trustpilot)
+                </span>
               </div>
-              <span className="text-slate-900 font-extrabold text-base sm:text-lg font-sans">
-                {COMPANY_INFO.satisfactionRate} Rating
-              </span>
-              <span className="text-slate-500 text-xs font-medium">
-                (Over 350+ Verified Homeowners across Google &amp; Trustpilot)
-              </span>
             </div>
 
-            <div className="pt-2 inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-orange-600">
-              <span>{isExpanded ? 'Hide Client Experiences' : 'Tap to Read Client Experiences'}</span>
-              <span className={`w-7 h-7 rounded-full bg-white border border-orange-200 flex items-center justify-center shadow-xs transition-transform duration-300 ${
-                isExpanded ? 'rotate-180 bg-orange-500 text-white border-orange-500' : 'text-orange-600 group-hover:bg-orange-50'
-              }`}>
-                <ChevronDown className="w-4 h-4" />
-              </span>
+            <div className="flex items-center justify-center lg:justify-end shrink-0">
+              <div className="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-white border border-orange-200 shadow-xs group-hover:border-orange-400 transition-colors">
+                <span className="text-xs font-extrabold uppercase tracking-wider text-orange-600">
+                  {isExpanded ? 'Hide Experiences' : 'View Experiences'}
+                </span>
+                <span className={`w-7 h-7 rounded-full flex items-center justify-center transition-all duration-300 ${
+                  isExpanded ? 'rotate-180 bg-orange-500 text-white' : 'bg-orange-50 text-orange-600 group-hover:bg-orange-100'
+                }`}>
+                  <ChevronDown className="w-4 h-4" />
+                </span>
+              </div>
             </div>
           </div>
         </button>
