@@ -1,35 +1,57 @@
-import React from 'react';
-import { Star, CheckCircle2, ThumbsUp, Briefcase } from 'lucide-react';
+import React, { useState } from 'react';
+import { Star, CheckCircle2, ThumbsUp, Briefcase, ChevronDown } from 'lucide-react';
 import { TESTIMONIALS_DATA, COMPANY_INFO } from '../data/builderData';
 
 export const Reviews: React.FC = () => {
+  const [isExpanded, setIsExpanded] = useState(false);
+
   return (
-    <section id="reviews" className="py-20 bg-white relative">
+    <section id="reviews" className="py-12 sm:py-16 bg-white relative border-t border-slate-100">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        {/* Header with Rating Aggregate */}
-        <div className="text-center max-w-3xl mx-auto space-y-4 mb-16">
-          <span className="text-xs font-bold uppercase tracking-widest text-[#EA580C] bg-orange-50 px-3.5 py-1 rounded-full border border-orange-200">
-            Client Voices &amp; Experiences
-          </span>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0B2545] tracking-tight">
-            Trusted by Doctors, IT Executives &amp; NRI Families
-          </h2>
-          
-          <div className="flex items-center justify-center gap-3 pt-2">
-            <div className="flex items-center gap-1 text-amber-500">
-              {[...Array(5)].map((_, i) => (
-                <Star key={i} className="w-5 h-5 fill-current" />
-              ))}
+        {/* Expand / Collapse Trigger Header with Rating Aggregate */}
+        <button
+          type="button"
+          onClick={() => setIsExpanded((prev) => !prev)}
+          aria-expanded={isExpanded}
+          className="w-full text-center max-w-4xl mx-auto p-6 sm:p-8 rounded-2xl bg-slate-50/80 hover:bg-orange-50/30 border border-slate-200 hover:border-orange-300 transition-all cursor-pointer group focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-500"
+        >
+          <div className="space-y-3">
+            <span className="inline-block text-xs font-bold uppercase tracking-widest text-[#EA580C] bg-orange-50 px-3.5 py-1 rounded-full border border-orange-200">
+              Client Voices &amp; Experiences
+            </span>
+            <h2 className="text-2xl sm:text-4xl font-extrabold text-[#0B2545] tracking-tight">
+              Trusted by Doctors, IT Executives &amp; NRI Families
+            </h2>
+            
+            <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 pt-1">
+              <div className="flex items-center gap-1 text-amber-500">
+                {[...Array(5)].map((_, i) => (
+                  <Star key={i} className="w-4 h-4 sm:w-5 sm:h-5 fill-current" />
+                ))}
+              </div>
+              <span className="text-slate-900 font-extrabold text-base sm:text-lg font-sans">
+                {COMPANY_INFO.satisfactionRate} Rating
+              </span>
+              <span className="text-slate-500 text-xs font-medium">
+                (Over 350+ Verified Homeowners across Google &amp; Trustpilot)
+              </span>
             </div>
-            <span className="text-slate-900 font-extrabold text-lg font-sans">
-              {COMPANY_INFO.satisfactionRate} Rating
-            </span>
-            <span className="text-slate-500 text-xs font-medium">
-              (Over 350+ Verified Homeowners across Google &amp; Trustpilot)
-            </span>
+
+            <div className="pt-2 inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-orange-600">
+              <span>{isExpanded ? 'Hide Client Experiences' : 'Tap to Read Client Experiences'}</span>
+              <span className={`w-7 h-7 rounded-full bg-white border border-orange-200 flex items-center justify-center shadow-xs transition-transform duration-300 ${
+                isExpanded ? 'rotate-180 bg-orange-500 text-white border-orange-500' : 'text-orange-600 group-hover:bg-orange-50'
+              }`}>
+                <ChevronDown className="w-4 h-4" />
+              </span>
+            </div>
           </div>
-        </div>
+        </button>
+
+        {/* Expandable Reviews Content */}
+        {isExpanded && (
+          <div className="mt-10 animate-in fade-in slide-in-from-top-3 duration-300">
 
         {/* Reviews Grid */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -107,6 +129,8 @@ export const Reviews: React.FC = () => {
             </div>
           </div>
         </div>
+          </div>
+        )}
 
       </div>
     </section>
