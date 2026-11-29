@@ -144,15 +144,12 @@ export const FlyerModal: React.FC<FlyerModalProps> = ({
                   </svg>
                 </div>
 
-                {/* Top Right: Proprietor Header Badge */}
+                {/* Top Right: Lead Contact Badge */}
                 <div className="flex justify-end mb-4 relative z-10">
                   <div className="flex items-center gap-2.5 border-l-4 border-[#0066CC] pl-3 py-1">
                     <div>
                       <div className="text-xl sm:text-2xl font-black text-[#0B2545] tracking-tight leading-tight">
                         {COMPANY_INFO.proprietor}
-                      </div>
-                      <div className="text-xs font-extrabold uppercase tracking-widest text-[#0066CC]">
-                        {COMPANY_INFO.proprietorTitle}
                       </div>
                     </div>
                   </div>

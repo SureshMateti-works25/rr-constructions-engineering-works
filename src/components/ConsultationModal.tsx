@@ -256,7 +256,7 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
 
             <div className="flex items-center justify-center gap-2 text-[10px] text-slate-400">
               <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
-              <span>Direct review by Proprietor {COMPANY_INFO.proprietor} • Zero spam guarantee</span>
+              <span>Direct review by {COMPANY_INFO.proprietor} • Zero spam guarantee</span>
             </div>
           </form>
         ) : (
@@ -270,7 +270,7 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
                 Consultation Request Confirmed!
               </h4>
               <p className="text-xs text-slate-300 max-w-md mx-auto">
-                Thank you <strong className="text-white">{name}</strong>. Our senior structural engineer and Proprietor {COMPANY_INFO.proprietor} will connect with you at <strong className="text-cyan-400">{phone}</strong> for your {location} project.
+                Thank you <strong className="text-white">{name}</strong>. Our senior structural engineer and {COMPANY_INFO.proprietor} will connect with you at <strong className="text-cyan-400">{phone}</strong> for your {location} project.
               </p>
             </div>
 

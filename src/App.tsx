@@ -142,7 +142,7 @@ export function App() {
                       Start with a Free On-Site Soil &amp; Plot Survey
                     </h3>
                     <p className="text-sm text-slate-200 leading-relaxed">
-                      Consult directly with Proprietor {COMPANY_INFO.proprietor} across Andhra Pradesh (Krishna, Guntur, Vijayawada) and Telangana (Hyderabad). Zero obligations, 100% transparent itemized BOQ estimation.
+                      Consult directly with {COMPANY_INFO.proprietor} across Andhra Pradesh (Krishna, Guntur, Vijayawada) and Telangana (Hyderabad). Zero obligations, 100% transparent itemized BOQ estimation.
                     </p>
                   </div>
 
@@ -261,7 +261,7 @@ export function App() {
                         Connect with RR Constructions
                       </h3>
                       <p className="mt-2 text-sm text-slate-600">
-                        Headed by Proprietor <strong className="text-slate-900">{COMPANY_INFO.proprietor}</strong>. We welcome homeowners and commercial clients to our regional centers or invite us for a free site inspection.
+                        Led by <strong className="text-slate-900">{COMPANY_INFO.proprietor}</strong>. We welcome homeowners and commercial clients to our regional centers or invite us for a free site inspection.
                       </p>
                     </div>
 

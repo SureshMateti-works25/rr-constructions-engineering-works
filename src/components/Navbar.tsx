@@ -62,7 +62,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               {/* Official Credentials Badge (visible on larger screens) */}
               <div className="hidden 2xl:flex flex-col border-l border-slate-700 pl-3 py-0.5">
                 <span className="text-[11px] font-bold text-amber-300 tracking-wider">
-                  {COMPANY_INFO.proprietor} ({COMPANY_INFO.proprietorTitle})
+                  {COMPANY_INFO.proprietor}
                 </span>
                 <span className="text-[10px] text-slate-300 font-mono flex items-center gap-1 mt-0.5">
                   <ShieldCheck className="w-3 h-3 text-emerald-400" />
@@ -192,12 +192,12 @@ export const Navbar: React.FC<NavbarProps> = ({
                 </button>
               </div>
 
-              {/* Proprietor & GST credentials badge in mobile drawer */}
+              {/* GST credentials badge in mobile drawer */}
               <div className="py-3 px-3.5 my-4 bg-white/10 rounded-xl border border-white/15 text-xs">
                 <div className="font-bold text-white flex items-center justify-between">
                   <span>{COMPANY_INFO.proprietor}</span>
-                  <span className="text-[10px] text-amber-300 font-extrabold uppercase bg-orange-500/30 px-2 py-0.5 rounded border border-orange-400/40">
-                    {COMPANY_INFO.proprietorTitle}
+                  <span className="text-[10px] text-emerald-300 font-extrabold uppercase bg-emerald-500/20 px-2 py-0.5 rounded border border-emerald-400/30">
+                    ISO 9001:2015
                   </span>
                 </div>
                 <div className="text-[11px] text-slate-300 font-mono mt-1">GSTIN: {COMPANY_INFO.gstin}</div>

@@ -50,7 +50,7 @@ export const Footer: React.FC<FooterProps> = ({
             <div className="space-y-2 pt-2 text-[11px] text-slate-300">
               <p className="flex items-center gap-2">
                 <UserCheck className="w-3.5 h-3.5 text-cyan-400" />
-                <span>{COMPANY_INFO.proprietorTitle}: <strong className="text-white font-bold">{COMPANY_INFO.proprietor}</strong></span>
+                <span>Lead Contact: <strong className="text-white font-bold">{COMPANY_INFO.proprietor}</strong></span>
               </p>
               <p className="flex items-center gap-2">
                 <Shield className="w-3.5 h-3.5 text-emerald-400" />
@@ -181,7 +181,7 @@ export const Footer: React.FC<FooterProps> = ({
               Project Consultation
             </h4>
             <p className="text-[11px] text-slate-300 leading-relaxed">
-              Connect directly with Proprietor {COMPANY_INFO.proprietor} for civil, structural steel PEB, or flooring proposals.
+              Connect directly with {COMPANY_INFO.proprietor} for civil, structural steel PEB, or flooring proposals.
             </p>
 
             {!subscribed ? (

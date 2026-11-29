@@ -36,7 +36,7 @@ export const WhatsAppWidget: React.FC<WhatsAppWidgetProps> = ({
                 </h4>
                 <span className="text-[10px] text-emerald-600 flex items-center gap-1 font-medium">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                  Proprietor {COMPANY_INFO.proprietor} Online Now
+                  {COMPANY_INFO.proprietor} Online Now
                 </span>
               </div>
             </div>
